@@ -1,0 +1,62 @@
+dialog,
+#login {
+  background: var(--surface-container);
+  color: inherit;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: min(490px, 94vw);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72);
+}
+
+dialog[open] {
+  animation: dialogIn 0.18s var(--ease-out) both;
+}
+
+dialog::backdrop {
+  background: rgba(11, 11, 12, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+dialog header {
+  margin-bottom: 14px;
+}
+
+#cancel {
+  font-size: 20px;
+}
+
+#fields article {
+  padding: 10px 0;
+}
+
+#fields strong {
+  max-width: 65%;
+  text-align: right;
+  font-weight: 500;
+  white-space: pre-wrap;
+}
+
+#problem:not(:empty) {
+  margin: 12px 0;
+}
+
+#login {
+  margin: 15vh auto;
+  max-width: 376px;
+  animation: pageIn 0.22s var(--ease-out) both;
+}
+
+#login .brand {
+  padding: 0;
+}
+
+#login h1 {
+  margin: 18px 0;
+  font-size: 18px;
+}
+
+form .primary {
+  width: 100%;
+  padding: 10px;
+}

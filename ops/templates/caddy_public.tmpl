@@ -1,0 +1,23 @@
+	# BEGIN SIMONA
+	handle /api/* {
+		reverse_proxy 127.0.0.1:$app_port {
+			flush_interval -1
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle /raw/* {
+		reverse_proxy 127.0.0.1:$app_port {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle /update/* {
+		reverse_proxy 127.0.0.1:$app_port {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle /u/* {
+		reverse_proxy 127.0.0.1:$app_port {
+			header_up X-Real-IP {remote_host}
+		}
+	}$secret_block
+	# END SIMONA

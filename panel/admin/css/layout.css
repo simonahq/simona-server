@@ -1,0 +1,139 @@
+#manage {
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface-low);
+  border-right: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+  padding: 2px 10px;
+}
+
+.brand img {
+  width: 24px;
+  height: 24px;
+}
+
+nav {
+  margin: 26px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+nav button,
+footer button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  gap: 12px;
+  border-radius: var(--radius-md);
+}
+
+nav button[aria-pressed="true"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+main {
+  min-width: 0;
+  padding: 32px clamp(20px, 4vw, 64px);
+  background: var(--surface);
+}
+
+section {
+  max-width: 1180px;
+  margin: auto;
+}
+
+section.page-enter {
+  animation: pageIn 0.2s var(--ease-out) both;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+  min-height: 40px;
+}
+
+h1 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+  font-weight: 620;
+}
+
+h2 {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+#published h2 {
+  margin: 30px 0 12px;
+}
+
+@media (max-width: 850px) {
+  #manage {
+    display: block;
+  }
+  aside {
+    height: auto;
+    position: static;
+    display: block;
+    padding: 12px;
+  }
+  .brand {
+    margin-top: 4px;
+  }
+  nav,
+  footer {
+    display: flex;
+    flex-direction: row;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  footer {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: 0;
+  }
+  nav button,
+  footer button {
+    width: auto;
+    padding: 8px 10px;
+  }
+  main {
+    padding: 20px 12px;
+  }
+}

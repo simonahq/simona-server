@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simona · Console</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <form id="login">
+    <div class="brand"><img src="./mark.svg" alt="">Simona</div>
+    <h1>Console</h1>
+    <label>Username<input required id="nick" autocomplete="username"></label>
+    <label>Password<input required type="password" id="password" autocomplete="current-password"></label>
+    <button class="primary">Sign in</button>
+  </form>
+
+  <div hidden id="manage">
+    <aside>
+      <div class="brand"><img src="./mark.svg" alt="">Simona</div>
+      <nav>
+        <button data-page="files" data-icon="folder">Files</button>
+        <button data-page="access" data-icon="users">Accounts</button>
+        <button data-page="invites" data-icon="code">Invites</button>
+        <button data-page="releases" data-icon="upload">Releases</button>
+        <button data-page="audit" data-icon="log">Activity</button>
+      </nav>
+      <footer>
+        <button id="exit" data-icon="exit">Sign out</button>
+      </footer>
+    </aside>
+
+    <main>
+      <section id="files">
+        <header><h1>Files</h1><div id="actions"></div></header>
+        <div id="crumbs"></div>
+        <div id="products" class="table"></div>
+        <input type="file" id="upload" multiple hidden>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <div id="published"></div>
+      </section>
+
+      <section hidden id="access">
+        <header><h1>Accounts</h1></header>
+        <div class="table" id="users"></div>
+      </section>
+
+      <section hidden id="invites">
+        <header><h1>Invites</h1><button id="new-invite" class="primary">New invite</button></header>
+        <div class="table" id="invite-list"></div>
+      </section>
+
+      <section hidden id="releases">
+        <header><h1>Releases</h1><button id="new-release" class="primary">Upload binary</button></header>
+        <input type="file" id="release-file" hidden>
+        <div class="table" id="release-list"></div>
+      </section>
+
+      <section hidden id="audit">
+        <header>
+          <h1>Activity</h1>
+          <div class="audit-controls">
+            <input type="search" id="filter" placeholder="Search events">
+            <select id="filter-action" aria-label="Filter by action">
+              <option value="all">All actions</option>
+              <option value="auth">Auth</option>
+              <option value="run">Run</option>
+              <option value="files">Files &amp; Units</option>
+              <option value="admin">Accounts &amp; Remove</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by result">
+              <option value="all">All results</option>
+              <option value="ok">OK (200)</option>
+              <option value="err">Errors</option>
+            </select>
+            <select id="sort-events" aria-label="Sort events">
+              <option value="time-desc">Newest first</option>
+              <option value="time-asc">Oldest first</option>
+              <option value="actor-asc">Account (A–Z)</option>
+              <option value="action-asc">Action (A–Z)</option>
+              <option value="status-desc">Status (high–low)</option>
+            </select>
+            <select id="page-size" aria-label="Events per page">
+              <option value="25">25 / page</option>
+              <option value="50">50 / page</option>
+              <option value="100">100 / page</option>
+            </select>
+          </div>
+        </header>
+        <div id="events" class="table"></div>
+        <div id="pager" class="pager"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <form id="editor">
+      <header><h2 id="caption"></h2><button type="button" id="cancel" aria-label="Close">×</button></header>
+      <div id="fields"></div>
+      <p id="problem"></p>
+      <button id="apply" class="primary">Save</button>
+    </form>
+  </dialog>
+
+  <p id="status" role="status"></p>
+  <script type="module" src="./admin/panel.js"></script>
+</body>
+</html>

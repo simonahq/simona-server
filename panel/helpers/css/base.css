@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(236, 236, 238, 0.18);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 236, 238, 0.34);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body, h1, h2, p {
+  margin: 0;
+}
+
+/* Simona UI filled geometric SVG icons */
+svg.si {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: currentColor;
+  stroke: none;
+}
+
+svg.si [data-cutout] {
+  fill: var(--cutout-bg, var(--surface-container));
+}
+
+aside svg.si [data-cutout] {
+  fill: var(--surface-low);
+}
+
+nav button[aria-pressed="true"] svg.si [data-cutout] {
+  fill: #261d17;
+}
+
+button.primary svg.si [data-cutout] {
+  fill: var(--primary);
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

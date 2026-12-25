@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import sys
+
+from ops.commands import (
+    cmd_backup,
+    cmd_deploy,
+    cmd_migrate,
+    cmd_remove,
+    cmd_restore,
+    cmd_set_owner,
+    cmd_status,
+    cmd_tunnel,
+    cmd_update,
+)
+from ops.config import DeployConfig, expand_path
+
+
+def main(argv: list[str]) -> int:
+    root = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(
+        prog="./vps",
+        description="Simona Server VPS deployment & operations CLI",
+    )
+    parser.add_argument(
+        "command",
+        choices=[
+            "deploy",
+            "update",
+            "tunnel",
+            "backup",
+            "restore",
+            "migrate",
+            "set-owner",
+            "status",
+            "remove",
+        ],
+    )
+    parser.add_argument("args", nargs="*")
+    parser.add_argument("-c", "--config", default="")
+    parser.add_argument("-H", "--host", dest="host_override")
+    parser.add_argument("-p", "--port", type=int)
+    parser.add_argument("-l", "--login", dest="user")
+    parser.add_argument("-i", "--key")
+    parser.add_argument("-s", "--secret", dest="pass_file")
+    parser.add_argument("-d", "--domain")
+    parser.add_argument("--https-port", type=int)
+    parser.add_argument("--app-port", type=int)
+    parser.add_argument("--panel-public", action="store_true")
+    parser.add_argument("--panel-secret")
+    parser.add_argument("--panel-secret-file")
+    parser.add_argument("--local-port", type=int)
+    parser.add_argument("--build", dest="build_mode")
+    parser.add_argument("--owner", dest="owner_nick")
+    parser.add_argument("-o", "--owner-pass", dest="owner_pass_file")
+    parser.add_argument("--fresh", action="store_true")
+    parser.add_argument("--purge-data", action="store_true")
+
+    ns = parser.parse_args(argv)
+    cfg = DeployConfig()
+    cfg_path = Path(ns.config) if ns.config else root / "server.toml"
+    cfg.load_toml(cfg_path)
+
+    if ns.host_override:
+        cfg.host = ns.host_override
+    if ns.port is not None:
+        cfg.port = ns.port
+    if ns.user:
+        cfg.user = ns.user
+    if ns.key:
+        cfg.key = expand_path(ns.key)
+    if ns.pass_file:
+        cfg.pass_file = expand_path(ns.pass_file)
+    if ns.domain:
+        cfg.domain = ns.domain
+    if ns.https_port is not None:
+        cfg.https_port = ns.https_port
+    if ns.app_port is not None:
+        cfg.app_port = ns.app_port
+    if ns.panel_public:
+        cfg.panel_public = True
+    if ns.panel_secret:
+        cfg.panel_secret = ns.panel_secret
+    if ns.panel_secret_file:
+        cfg.panel_secret_file = expand_path(ns.panel_secret_file)
+    if ns.local_port is not None:
+        cfg.local_port = ns.local_port
+    if ns.build_mode:
+        cfg.build_mode = ns.build_mode
+    if ns.owner_nick:
+        cfg.owner_nick = ns.owner_nick
+    if ns.owner_pass_file:
+        cfg.owner_pass_file = expand_path(ns.owner_pass_file)
+    cfg.fresh_init = ns.fresh
+    cfg.purge_data = ns.purge_data
+
+    cmd = ns.command
+    if cmd == "deploy":
+        cmd_deploy(root, cfg)
+    elif cmd == "update":
+        cmd_update(root, cfg)
+    elif cmd == "tunnel":
+        cmd_tunnel(cfg)
+    elif cmd == "backup":
+        cmd_backup(root, cfg, ns.args[0] if ns.args else None)
+    elif cmd == "restore":
+        if not ns.args:
+            raise SystemExit("Usage: ./vps restore <backup.tar.gz>")
+        cmd_restore(cfg, ns.args[0])
+    elif cmd == "migrate":
+        if not ns.args:
+            raise SystemExit("Usage: ./vps migrate <new_host> [new_port]")
+        new_port = int(ns.args[1]) if len(ns.args) > 1 else None
+        cmd_migrate(root, cfg, ns.args[0], new_port)
+    elif cmd == "set-owner":
+        cmd_set_owner(cfg, ns.args[0] if ns.args else None)
+    elif cmd == "status":
+        cmd_status(cfg)
+    elif cmd == "remove":
+        cmd_remove(cfg)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

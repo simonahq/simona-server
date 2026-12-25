@@ -1,0 +1,10 @@
+{
+  admin off
+}
+
+https://$domain:$https_port {
+$routes_block
+  handle {
+    respond 404
+  }
+}

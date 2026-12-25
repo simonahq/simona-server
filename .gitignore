@@ -1,0 +1,8 @@
+target/
+state/
+server.toml
+panel/dist/
+__pycache__/
+*.pyc
+*.tar.gz
+struct_frontend.md

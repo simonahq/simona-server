@@ -1,0 +1,28 @@
+[Unit]
+Description=Simona API Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=simona
+Group=simona
+WorkingDirectory=/var/lib/simona
+ExecStart=/opt/simona/simona-server serve
+Environment=SIMONA_PORT=$app_port
+Environment=LOADER_PORT=$app_port
+Environment=LOADER_ALLOWED_HOSTS=$allowed_hosts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/simona
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=512M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

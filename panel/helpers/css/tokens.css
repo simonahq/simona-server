@@ -1,0 +1,47 @@
+/* Simona UI Design Tokens (exact match to simona-ui::SimonaTheme::matte_dark + Caramel accent) */
+:root {
+  color-scheme: dark;
+
+  /* Neutral monochrome dark surface ramp */
+  --surface-dim: #0b0b0c;
+  --surface-lowest: #0d0d0e;
+  --surface: #101011;
+  --surface-low: #141415;
+  --surface-container: #161617;
+  --surface-high: #1a1a1c;
+  --surface-highest: #212124;
+
+  /* Typography & borders */
+  --on-surface: #ececee;
+  --on-surface-variant: #8a8a92;
+  --outline-variant: #1f1f22;
+  --outline: #2a2a2e;
+
+  /* Caramel default accent (ACCENT_PRESETS::Caramel = 0xC68B59) */
+  --primary: #c68b59;
+  --on-primary: #0b0b0c;
+  --primary-container: #332316;
+  --on-primary-container: #f3dfce;
+  --primary-soft: rgba(198, 139, 89, 0.14);
+
+  /* Semantic roles */
+  --secondary: #4fbf8a;
+  --ok: #4fbf8a;
+  --warn: #e2a53f;
+  --danger: #ea5a54;
+
+  /* State layers */
+  --hover: rgba(255, 255, 255, 0.055);
+  --focus: rgba(255, 255, 255, 0.09);
+  --pressed: rgba(255, 255, 255, 0.12);
+
+  /* Radii & motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font: 13.5px/1.5 Inter, system-ui, -apple-system, sans-serif;
+  background: var(--surface);
+  color: var(--on-surface);
+}

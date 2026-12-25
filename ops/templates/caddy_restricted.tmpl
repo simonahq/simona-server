@@ -1,0 +1,21 @@
+	# BEGIN SIMONA
+	@simona_api {
+		method POST
+		path /api/login /api/register /api/remember_login /api/logout /api/catalog /api/run /api/scripts /api/blob_get /api/subscribe /api/client_update
+	}
+	handle @simona_api {
+		reverse_proxy 127.0.0.1:$app_port {
+			flush_interval -1
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	@simona_raw {
+		method GET
+		path /raw/* /update/* /u/*
+	}
+	handle @simona_raw {
+		reverse_proxy 127.0.0.1:$app_port {
+			header_up X-Real-IP {remote_host}
+		}
+	}$secret_block
+	# END SIMONA

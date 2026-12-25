@@ -1,0 +1,7 @@
+target/
+state/
+panel/dist/
+.git/
+*.tar.gz
+.env.vps
+server.toml
